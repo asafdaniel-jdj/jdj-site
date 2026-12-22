@@ -610,6 +610,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
 
 
+        const legacyAccommodationNames = new Map([
+            ['מאהל בדואי גדול (מחומם בחורף / ממוזג בקיץ)', 'מאהל בדואי גדול'],
+            ['חדרי אירוח ממוזגים', 'חדרי אירוח']
+        ]);
+
+        function parseAccommodationTypes(value) {
+            return [...new Set((value || '').split(',').map(s => s.trim()).filter(Boolean)
+                .map(s => legacyAccommodationNames.get(s) || s))];
+        }
+
         function getAccIcon(type) {
             if (type.includes('בדואי') || type.includes('מאהל')) return '⛺';
             if (type.includes('אוהלים') || type.includes('פרטיים')) return '🏕️';
@@ -895,7 +905,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 accList.className = 'bg-indigo-50/40 p-4 sm:p-5 rounded-2xl grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs sm:text-sm font-bold text-slate-800 items-start';
                 accList.innerHTML = '';
                 
-                const items = khan.accommodation_types.split(',').map(s => s.trim()).filter(Boolean);
+                const items = parseAccommodationTypes(khan.accommodation_types);
                 items.forEach(type => {
                     const icon = getAccIcon(type);
                     const div = document.createElement('div');
