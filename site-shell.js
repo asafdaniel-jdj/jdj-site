@@ -172,13 +172,13 @@
         <div class="border-b border-slate-800 md:border-b-0 pb-2 md:pb-0 space-y-3">
           <button onclick="toggleFooterAccordion('footerSec2', 'footerArr2')" class="w-full flex items-center justify-between py-2 md:py-0 text-white font-black text-sm md:text-base md:border-b md:border-slate-800 md:pb-2 cursor-pointer md:cursor-default"><span>מדריכים שימושיים</span><i id="footerArr2" class="fa-solid fa-chevron-down text-xs md:hidden transition-transform duration-200"></i></button>
           <ul id="footerSec2" class="hidden md:block space-y-2 text-slate-400 font-semibold pb-2 md:pb-0 transition-all duration-200">
-            <li><a href="/khan-catalog" class="hover:text-indigo-400 transition block py-1 md:py-0">⛺ חאנים ומתחמי לינה</a></li>
-            <li><a href="/stories" class="hover:text-indigo-400 transition block py-1 md:py-0">📖 סיפורי מדבר ומורשת</a></li>
-            <li data-site-trail-link class="hidden"><a href="/near-east-trail" class="hover:text-violet-300 transition block py-1 md:py-0">🧭 שביל המזרח הקרוב</a></li>
-            <li><a href="/access" class="hover:text-indigo-400 transition block py-1 md:py-0">🚗 דרכי גישה ומסלולים</a></li>
-            <li><a href="/mview" class="hover:text-indigo-400 transition block py-1 md:py-0">🔭 נקודות תצפית במצוק ההעתקים</a></li>
-            <li><a href="/camp" class="hover:text-indigo-400 transition block py-1 md:py-0">⛺ חניוני לילה חינמיים</a></li>
-            <li data-site-firing-link class="hidden"><a href="/firing-zones" class="hover:text-indigo-400 transition block py-1 md:py-0">⚠ תיאום כניסה לשטחי אש</a></li>
+            <li><a href="/khan-catalog" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⛺</span><span class="min-w-0">חאנים ומתחמי לינה</span></a></li>
+            <li><a href="/stories" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">📖</span><span class="min-w-0">סיפורי מדבר ומורשת</span></a></li>
+            <li data-site-trail-link class="hidden"><a href="/near-east-trail" class="hover:text-violet-300 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🧭</span><span class="min-w-0">שביל המזרח הקרוב</span></a></li>
+            <li><a href="/access" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🚗</span><span class="min-w-0">דרכי גישה ומסלולים</span></a></li>
+            <li><a href="/mview" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🔭</span><span class="min-w-0">נקודות תצפית במצוק ההעתקים</span></a></li>
+            <li><a href="/camp" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⛺</span><span class="min-w-0">חניוני לילה חינמיים</span></a></li>
+            <li data-site-firing-link class="hidden"><a href="/firing-zones" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⚠️</span><span class="min-w-0">תיאום כניסה לשטחי אש</span></a></li>
           </ul>
         </div>
         <div class="border-b border-slate-800 md:border-b-0 pb-2 md:pb-0 space-y-3">
