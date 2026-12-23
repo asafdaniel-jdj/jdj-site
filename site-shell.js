@@ -133,7 +133,7 @@
               <a href="/near-east-trail" data-site-trail-link id="drawer-nav-near-east-trail" class="hidden py-2 px-3 rounded-xl text-violet-800 hover:bg-violet-50 hover:text-violet-900 transition"><i class="fa-solid fa-compass ml-1 text-xs" aria-hidden="true"></i>שביל המזרח הקרוב</a>
               <a href="/access" class="block py-2 px-3 rounded-xl ${activeClass('access')} transition">דרכי גישה למסלולים</a>
               <a href="/camp" class="block py-2 px-3 rounded-xl ${activeClass('camp')} transition">חניוני לילה חינמיים</a>
-              <a href="/firing-zones" data-site-firing-link class="hidden py-2 px-3 rounded-xl text-slate-700 hover:bg-slate-50 transition">תיאום כניסה לשטחי אש</a>
+              <a href="/firing-zones" data-site-firing-link class="hidden py-2 px-3 rounded-xl ${activeClass('firing-zones')} transition">תיאום כניסה לשטחי אש</a>
               <a href="/mview" class="block py-2 px-3 rounded-xl ${activeClass('mview')} transition">תצפיות מצוק ההעתקים</a>
             </div>
             <div class="py-2"><div class="border-t border-slate-100"></div></div>
