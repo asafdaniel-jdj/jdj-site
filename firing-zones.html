@@ -177,10 +177,10 @@ function validateFields(){
 }
 f.addEventListener('input',()=>{clearFeedback();validateFields();updateCharacterCounts();if(trailLimitExceeded(trailsField.value))setStatus(TRAIL_LIMIT_MESSAGE,'error')});
 f.addEventListener('change',validateFields);
-f.addEventListener('invalid',e=>setStatus(e.target.validationMessage||'יש לבדוק את פרטי הטופס.','error'),true);
+f.addEventListener('invalid',e=>{if(!$('status').textContent)setStatus(e.target.validationMessage||'יש לבדוק את פרטי הטופס.','error')},true);
 updateLimits();updateCharacterCounts();
 function draft(){
- validateFields();if(!f.reportValidity())return null;
+ clearFeedback();validateFields();if(!f.reportValidity())return null;
  const checks=[['name',60],['idnum',9],['phone',11],['trails',119],['route',500]];
  if(checks.some(([id,max])=>$(id).value.length>max)||!/^[0-9]{9}$/.test($('idnum').value)||!PHONE_PATTERN.test($('phone').value)||!TRAILS_PATTERN.test(trailsField.value)||!$('name').value.trim()){setStatus('יש לבדוק את מגבלות השדות ואת פרטי הבקשה.','error');return null}
  return ['שלום,',pageConfig.mail_intro,'','שם מלא: '+$('name').value.trim(),'ת.ז: '+$('idnum').value,"מספר טלפון: "+$('phone').value,"מספר מטיילים: "+$('people').value,"תאריכי ושעות הטיול: "+$('start').value+' '+$('from').value+' עד '+$('end').value+' '+$('until').value,"מספרי שבילים: "+trailsField.value,"רגלי או רכוב: "+$('kind').value,"מספר כלי רכב: "+($('cars').value||'לא צוין'),'אזור והערות: '+($('route').value||'לא צוינו'),'',pageConfig.mail_end].join('\n')
