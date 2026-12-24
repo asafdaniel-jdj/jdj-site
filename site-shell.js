@@ -46,7 +46,7 @@
   }
 
   function menuButton(extra = '') {
-    return `<button onclick="toggleSideMenu()" aria-label="פתח תפריט" class="w-11 h-11 flex items-center justify-center text-slate-900 hover:text-indigo-600 transition cursor-pointer ${extra}">
+    return `<button onclick="toggleSideMenu(this)" aria-label="פתח תפריט" aria-controls="sideMenuPanel" aria-expanded="false" class="w-11 h-11 flex items-center justify-center text-slate-900 hover:text-indigo-600 transition cursor-pointer ${extra}">
       <i class="fa-solid fa-bars text-2xl md:text-3xl"></i>
     </button>`;
   }
@@ -110,9 +110,9 @@
       ? 'bg-cyan-50 text-cyan-800'
       : 'hover:bg-cyan-50 hover:text-cyan-800';
 
-    return `<div id="sideMenuDrawer" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
+    return `<div id="sideMenuDrawer" inert aria-hidden="true" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
       <div id="sideMenuBackdrop" onclick="toggleSideMenu()" class="absolute inset-0 bg-slate-950/60 opacity-0 transition-opacity duration-300"></div>
-      <div id="sideMenuPanel" class="absolute top-0 left-0 w-full max-w-[360px] h-full bg-white shadow-2xl px-5 sm:px-6 pt-2.5 pb-5 sm:pt-3 sm:pb-6 flex flex-col justify-between overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-out text-right">
+      <div id="sideMenuPanel" role="dialog" aria-label="תפריט ניווט" aria-modal="true" class="absolute top-0 left-0 w-full max-w-[360px] h-full bg-white shadow-2xl px-5 sm:px-6 pt-2.5 pb-5 sm:pt-3 sm:pb-6 flex flex-col justify-between overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-out text-right">
         <div class="space-y-2">
           <div class="flex items-center justify-start border-b border-slate-100 pb-1">
             <button onclick="toggleSideMenu()" aria-label="סגור תפריט" class="w-9 h-9 -mr-1.5 text-slate-900 hover:text-indigo-600 flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark text-2xl"></i></button>
@@ -284,24 +284,39 @@
     return enabled;
   }
 
-  window.toggleSideMenu = function toggleSideMenu() {
+  let menuOpener = null;
+  function setMenuExpanded(expanded) {
+    document.querySelectorAll('[aria-controls="sideMenuPanel"]').forEach(button => button.setAttribute('aria-expanded', String(expanded)));
+  }
+  window.toggleSideMenu = function toggleSideMenu(trigger) {
     const drawer = document.getElementById('sideMenuDrawer');
     const backdrop = document.getElementById('sideMenuBackdrop');
     const panel = document.getElementById('sideMenuPanel');
     if (!drawer || !backdrop || !panel) return;
-    const isClosed = drawer.classList.contains('pointer-events-none');
-    if (isClosed) {
+    if (drawer.hasAttribute('inert')) {
+      menuOpener = trigger || document.activeElement;
+      drawer.removeAttribute('inert');
+      drawer.setAttribute('aria-hidden','false');
+      setMenuExpanded(true);
       drawer.classList.remove('pointer-events-none');
       document.body.classList.add('overflow-hidden');
       setTimeout(() => {
+        if (drawer.hasAttribute('inert')) return;
         backdrop.classList.remove('opacity-0');
         panel.classList.remove('-translate-x-full');
       }, 10);
+      panel.querySelector('button')?.focus({preventScroll:true});
     } else {
+      setMenuExpanded(false);
+      if (menuOpener?.isConnected) menuOpener.focus({preventScroll:true});
+      if (drawer.contains(document.activeElement)) document.activeElement.blur();
+      drawer.setAttribute('inert','');
+      drawer.setAttribute('aria-hidden','true');
+      drawer.classList.add('pointer-events-none');
       backdrop.classList.add('opacity-0');
       panel.classList.add('-translate-x-full');
       document.body.classList.remove('overflow-hidden');
-      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+      menuOpener = null;
     }
   };
 
@@ -340,9 +355,22 @@
   }
 
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
     const drawer = document.getElementById('sideMenuDrawer');
-    if (drawer && !drawer.classList.contains('pointer-events-none')) window.toggleSideMenu();
+    if (!drawer || drawer.hasAttribute('inert')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      window.toggleSideMenu();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = Array.from(drawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(el => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length-1], active = document.activeElement;
+    if (event.shiftKey && (active === first || !drawer.contains(active))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (active === last || !drawer.contains(active))) {
+      event.preventDefault(); first.focus();
+    }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });
