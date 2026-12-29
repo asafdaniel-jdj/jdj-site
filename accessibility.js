@@ -47,6 +47,9 @@
             z-index: 99999;
             width: 320px;
             max-width: calc(100vw - 32px);
+            max-height: calc(100vh - 100px);
+            max-height: calc(100dvh - 100px);
+            overflow-y: auto;
             background: #ffffff;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.25);
@@ -63,6 +66,8 @@
             #jdj-acc-modal {
                 bottom: 136px;
                 left: 16px;
+                max-height: calc(100vh - 152px);
+                max-height: calc(100dvh - 152px);
             }
         }
         #jdj-acc-modal.active {
@@ -122,7 +127,8 @@
             color: #000000 !important;
             font-weight: 900 !important;
         }
-        body.acc-readable-font * {
+        /* Keep icon-font glyphs on their original font. */
+        body.acc-readable-font :not(:is(.fa,.fas,.far,.fab,.fal,.fad,.fat,.fass,.fasr,.fasl,.fast,[class^="fa-"],[class*=" fa-"])) {
             font-family: Arial, sans-serif !important;
             letter-spacing: 0.03em !important;
         }
@@ -132,10 +138,10 @@
     const container = document.createElement('div');
     container.id = 'jdj-accessibility-container';
     container.innerHTML = `
-        <button id="jdj-acc-btn" aria-label="פתח תפריט נגישות" title="תפריט נגישות">
+        <button id="jdj-acc-btn" type="button" aria-label="פתח תפריט נגישות" aria-controls="jdj-acc-modal" aria-expanded="false" title="תפריט נגישות">
             <i class="fa-solid fa-universal-access"></i>
         </button>
-        <div id="jdj-acc-modal" role="dialog" aria-label="תפריט נגישות">
+        <div id="jdj-acc-modal" role="dialog" aria-label="תפריט נגישות" aria-modal="true" aria-hidden="true" inert>
             <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #f1f5f9; padding-bottom:8px;">
                 <div style="font-weight:900; font-size:15px; color:#0f172a; display:flex; align-items:center; gap:6px;">
                     <i class="fa-solid fa-universal-access" style="color:#4f46e5;"></i>
@@ -207,16 +213,51 @@
     }
 
     const modal = document.getElementById('jdj-acc-modal');
-    document.getElementById('jdj-acc-btn').addEventListener('click', (e) => {
-        e.stopPropagation();
-        modal.classList.toggle('active');
-    });
-    document.getElementById('jdj-acc-close').addEventListener('click', () => {
+    const opener = document.getElementById('jdj-acc-btn');
+    const close = document.getElementById('jdj-acc-close');
+    const isOpen = () => modal.classList.contains('active');
+    function openModal() {
+        modal.removeAttribute('inert');
+        modal.setAttribute('aria-hidden','false');
+        modal.classList.add('active');
+        opener.setAttribute('aria-expanded','true');
+        close.focus({preventScroll:true});
+    }
+    function closeModal(restoreFocus = true) {
+        if (!isOpen()) return;
+        if (restoreFocus || modal.contains(document.activeElement)) opener.focus({preventScroll:true});
+        opener.setAttribute('aria-expanded','false');
         modal.classList.remove('active');
+        modal.setAttribute('aria-hidden','true');
+        modal.setAttribute('inert','');
+    }
+    opener.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (isOpen()) closeModal(); else openModal();
     });
+    close.addEventListener('click', () => closeModal());
     document.addEventListener('click', (e) => {
-        if (!container.contains(e.target)) modal.classList.remove('active');
+        if (!container.contains(e.target)) closeModal(false);
     });
+    document.addEventListener('keydown', event => {
+        if (!isOpen()) return;
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeModal();
+            return;
+        }
+        if (event.key !== 'Tab') return;
+        const items = Array.from(modal.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(el => el.getClientRects().length);
+        if (!items.length) { event.preventDefault(); return; }
+        const first = items[0], last = items[items.length-1], active = document.activeElement;
+        if (event.shiftKey && (active === first || !modal.contains(active))) {
+            event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (active === last || !modal.contains(active))) {
+            event.preventDefault(); first.focus();
+        }
+        event.stopImmediatePropagation();
+    }, true);
 
     document.getElementById('acc-btn-inc-font').addEventListener('click', () => {
         if (state.zoomLevel < 130) state.zoomLevel += 10;
