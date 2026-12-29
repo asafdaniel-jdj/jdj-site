@@ -7,7 +7,7 @@ if (!SUPABASE_URL || !SUPABASE_KEY) {
 const SITE_URL = 'https://jdj.co.il';
 const SITEMAP_CACHE_SECONDS = 86_400; // 24 hours
 const SITEMAP_STALE_SECONDS = 3_600; // 1 hour
-const SITEMAP_CACHE_TAGS = 'table:routes,table:khans,table:articles,table:flood_rivers';
+const SITEMAP_CACHE_TAGS = 'table:routes,table:khans,table:articles,table:flood_rivers,table:firing_zones_page';
 
 const STATIC_URLS = [
   '/',
@@ -75,8 +75,9 @@ function isPubliclyVisible(row, nowMs = Date.now()) {
   return !Number.isFinite(until) || until <= nowMs;
 }
 
-function buildSitemap(routes, khans, articles, floodRivers = []) {
+function buildSitemap(routes, khans, articles, floodRivers = [], firingPublished = false) {
   const urls = new Set(STATIC_URLS.map(path => `${SITE_URL}${path}`));
+  if (firingPublished) urls.add(`${SITE_URL}/firing-zones`);
   const nowMs = Date.now();
 
   for (const route of routes) {
@@ -127,14 +128,15 @@ function responseHeaders(event, cacheControl, cdnCacheControl = null, cacheTags 
 
 exports.handler = async function handler(event) {
   try {
-    const [routes, khans, articles, floodRivers] = await Promise.all([
+    const [routes, khans, articles, floodRivers, firingRows] = await Promise.all([
       supabaseSelect('routes', 'id,route_type,early_access_until', [['status', 'eq.פורסם']]),
       supabaseSelect('khans', 'id,early_access_until'),
       supabaseSelect('articles', 'id,early_access_until'),
-      supabaseSelect('flood_rivers', 'slug,region_slug', [['status', 'eq.published']])
+      supabaseSelect('flood_rivers', 'slug,region_slug', [['status', 'eq.published']]),
+      supabaseSelect('firing_zones_page', 'is_published', [['id','eq.main'],['is_published','eq.true']]).catch(()=>[])
     ]);
 
-    const xml = buildSitemap(routes, khans, articles, floodRivers);
+    const xml = buildSitemap(routes, khans, articles, floodRivers, firingRows[0]?.is_published === true);
 
     return {
       statusCode: 200,

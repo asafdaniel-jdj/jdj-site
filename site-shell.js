@@ -32,7 +32,7 @@
   let trailLinksVisibilityPromise = null;
 
   const topNav = `
-    <nav class="hidden lg:flex items-center justify-center text-lg md:text-xl font-bold text-slate-900 tracking-tight absolute left-1/2 -translate-x-1/2" style="gap: 20px;">
+    <nav class="hidden xl:flex flex-1 min-w-0 flex-wrap items-center justify-center text-lg md:text-xl font-bold text-slate-900 tracking-tight" style="gap: 20px;">
       <a href="/category?type=routes" id="nav-routes" class="hover:text-indigo-600 transition whitespace-nowrap">מסלולי טיול</a>
       <a href="/category?type=technical" id="nav-technical" class="hover:text-indigo-600 transition whitespace-nowrap">מקטעים טכניים</a>
       <a href="/khan-catalog" id="nav-khans" class="hover:text-indigo-600 transition whitespace-nowrap">חאנים ולינה</a>
@@ -46,7 +46,7 @@
   }
 
   function menuButton(extra = '') {
-    return `<button onclick="toggleSideMenu()" aria-label="פתח תפריט" class="w-11 h-11 flex items-center justify-center text-slate-900 hover:text-indigo-600 transition cursor-pointer ${extra}">
+    return `<button onclick="toggleSideMenu(this)" aria-label="פתח תפריט" aria-controls="sideMenuPanel" aria-expanded="false" class="w-11 h-11 flex items-center justify-center text-slate-900 hover:text-indigo-600 transition cursor-pointer ${extra}">
       <i class="fa-solid fa-bars text-2xl md:text-3xl"></i>
     </button>`;
   }
@@ -54,7 +54,7 @@
   function homeHeader() {
     return `<header class="w-full relative z-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative flex items-center justify-between h-24 md:h-28">
+        <div class="relative flex items-center justify-between gap-4 h-24 md:h-28">
           <div class="flex items-center z-10">${logo('h-20 sm:h-24 md:h-28 w-auto max-w-[260px] sm:max-w-[360px] md:max-w-[520px] object-contain transition transform md:scale-95 group-hover:scale-100 duration-200')}</div>
           ${topNav}
           <div class="flex items-center z-10">${menuButton()}</div>
@@ -64,11 +64,11 @@
   }
 
   function desktopHeader() {
-    return `<div class="hidden md:block w-full bg-gradient-to-b from-sky-50/70 via-indigo-50/30 to-slate-50 relative overflow-hidden pb-4 border-b border-slate-200/60">
+    return `<div data-jdj-desktop-header class="hidden md:block w-full bg-gradient-to-b from-sky-50/70 via-indigo-50/30 to-slate-50 relative overflow-hidden pb-4 border-b border-slate-200/60">
       <div class="absolute top-0 inset-x-0 h-64 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
       <header class="w-full relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="relative flex items-center justify-between h-24 md:h-28">
+          <div class="relative flex items-center justify-between gap-4 h-24 md:h-28">
             <div class="flex items-center z-10">${logo('h-20 sm:h-24 md:h-28 w-auto max-w-[260px] sm:max-w-[360px] md:max-w-[520px] object-contain transition transform md:scale-95 group-hover:scale-100 duration-200')}</div>
             ${topNav}
             <div class="flex items-center z-10">${menuButton()}</div>
@@ -79,7 +79,7 @@
   }
 
   function mobileStickyHeader() {
-    return `<header class="md:hidden w-full bg-white border-b border-slate-200 sticky top-0 z-40">
+    return `<header data-jdj-mobile-header class="md:hidden w-full bg-white border-b border-slate-200 sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
           <a href="/" class="flex items-center group">
@@ -110,9 +110,9 @@
       ? 'bg-cyan-50 text-cyan-800'
       : 'hover:bg-cyan-50 hover:text-cyan-800';
 
-    return `<div id="sideMenuDrawer" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
+    return `<div id="sideMenuDrawer" inert aria-hidden="true" class="fixed inset-0 z-50 pointer-events-none transition-all duration-300">
       <div id="sideMenuBackdrop" onclick="toggleSideMenu()" class="absolute inset-0 bg-slate-950/60 opacity-0 transition-opacity duration-300"></div>
-      <div id="sideMenuPanel" class="absolute top-0 left-0 w-full max-w-[360px] h-full bg-white shadow-2xl px-5 sm:px-6 pt-2.5 pb-5 sm:pt-3 sm:pb-6 flex flex-col justify-between overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-out text-right">
+      <div id="sideMenuPanel" role="dialog" aria-label="תפריט ניווט" aria-modal="true" class="absolute top-0 left-0 w-full max-w-[360px] h-full bg-white shadow-2xl px-5 sm:px-6 pt-2.5 pb-5 sm:pt-3 sm:pb-6 flex flex-col justify-between overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-out text-right">
         <div class="space-y-2">
           <div class="flex items-center justify-start border-b border-slate-100 pb-1">
             <button onclick="toggleSideMenu()" aria-label="סגור תפריט" class="w-9 h-9 -mr-1.5 text-slate-900 hover:text-indigo-600 flex items-center justify-center transition cursor-pointer"><i class="fa-solid fa-xmark text-2xl"></i></button>
@@ -133,6 +133,7 @@
               <a href="/near-east-trail" data-site-trail-link id="drawer-nav-near-east-trail" class="hidden py-2 px-3 rounded-xl text-violet-800 hover:bg-violet-50 hover:text-violet-900 transition"><i class="fa-solid fa-compass ml-1 text-xs" aria-hidden="true"></i>שביל המזרח הקרוב</a>
               <a href="/access" class="block py-2 px-3 rounded-xl ${activeClass('access')} transition">דרכי גישה למסלולים</a>
               <a href="/camp" class="block py-2 px-3 rounded-xl ${activeClass('camp')} transition">חניוני לילה חינמיים</a>
+              <a href="/firing-zones" data-site-firing-link class="hidden py-2 px-3 rounded-xl ${activeClass('firing-zones')} transition">תיאום כניסה לשטחי אש</a>
               <a href="/mview" class="block py-2 px-3 rounded-xl ${activeClass('mview')} transition">תצפיות מצוק ההעתקים</a>
             </div>
             <div class="py-2"><div class="border-t border-slate-100"></div></div>
@@ -171,12 +172,13 @@
         <div class="border-b border-slate-800 md:border-b-0 pb-2 md:pb-0 space-y-3">
           <button onclick="toggleFooterAccordion('footerSec2', 'footerArr2')" class="w-full flex items-center justify-between py-2 md:py-0 text-white font-black text-sm md:text-base md:border-b md:border-slate-800 md:pb-2 cursor-pointer md:cursor-default"><span>מדריכים שימושיים</span><i id="footerArr2" class="fa-solid fa-chevron-down text-xs md:hidden transition-transform duration-200"></i></button>
           <ul id="footerSec2" class="hidden md:block space-y-2 text-slate-400 font-semibold pb-2 md:pb-0 transition-all duration-200">
-            <li><a href="/khan-catalog" class="hover:text-indigo-400 transition block py-1 md:py-0">⛺ חאנים ומתחמי לינה</a></li>
-            <li><a href="/stories" class="hover:text-indigo-400 transition block py-1 md:py-0">📖 סיפורי מדבר ומורשת</a></li>
-            <li data-site-trail-link class="hidden"><a href="/near-east-trail" class="hover:text-violet-300 transition block py-1 md:py-0">🧭 שביל המזרח הקרוב</a></li>
-            <li><a href="/access" class="hover:text-indigo-400 transition block py-1 md:py-0">🚗 דרכי גישה ומסלולים</a></li>
-            <li><a href="/mview" class="hover:text-indigo-400 transition block py-1 md:py-0">🔭 נקודות תצפית במצוק ההעתקים</a></li>
-            <li><a href="/camp" class="hover:text-indigo-400 transition block py-1 md:py-0">⛺ חניוני לילה חינמיים</a></li>
+            <li><a href="/khan-catalog" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⛺</span><span class="min-w-0">חאנים ומתחמי לינה</span></a></li>
+            <li><a href="/stories" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">📖</span><span class="min-w-0">סיפורי מדבר ומורשת</span></a></li>
+            <li data-site-trail-link class="hidden"><a href="/near-east-trail" class="hover:text-violet-300 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🧭</span><span class="min-w-0">שביל המזרח הקרוב</span></a></li>
+            <li><a href="/access" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🚗</span><span class="min-w-0">דרכי גישה ומסלולים</span></a></li>
+            <li><a href="/mview" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">🔭</span><span class="min-w-0">נקודות תצפית במצוק ההעתקים</span></a></li>
+            <li><a href="/camp" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⛺</span><span class="min-w-0">חניוני לילה חינמיים</span></a></li>
+            <li data-site-firing-link class="hidden"><a href="/firing-zones" class="hover:text-indigo-400 transition flex items-start gap-2 py-1 md:py-0"><span aria-hidden="true" class="w-5 shrink-0 text-center">⚠️</span><span class="min-w-0">תיאום כניסה לשטחי אש</span></a></li>
           </ul>
         </div>
         <div class="border-b border-slate-800 md:border-b-0 pb-2 md:pb-0 space-y-3">
@@ -282,24 +284,39 @@
     return enabled;
   }
 
-  window.toggleSideMenu = function toggleSideMenu() {
+  let menuOpener = null;
+  function setMenuExpanded(expanded) {
+    document.querySelectorAll('[aria-controls="sideMenuPanel"]').forEach(button => button.setAttribute('aria-expanded', String(expanded)));
+  }
+  window.toggleSideMenu = function toggleSideMenu(trigger) {
     const drawer = document.getElementById('sideMenuDrawer');
     const backdrop = document.getElementById('sideMenuBackdrop');
     const panel = document.getElementById('sideMenuPanel');
     if (!drawer || !backdrop || !panel) return;
-    const isClosed = drawer.classList.contains('pointer-events-none');
-    if (isClosed) {
+    if (drawer.hasAttribute('inert')) {
+      menuOpener = trigger || document.activeElement;
+      drawer.removeAttribute('inert');
+      drawer.setAttribute('aria-hidden','false');
+      setMenuExpanded(true);
       drawer.classList.remove('pointer-events-none');
       document.body.classList.add('overflow-hidden');
       setTimeout(() => {
+        if (drawer.hasAttribute('inert')) return;
         backdrop.classList.remove('opacity-0');
         panel.classList.remove('-translate-x-full');
       }, 10);
+      panel.querySelector('button')?.focus({preventScroll:true});
     } else {
+      setMenuExpanded(false);
+      if (menuOpener?.isConnected) menuOpener.focus({preventScroll:true});
+      if (drawer.contains(document.activeElement)) document.activeElement.blur();
+      drawer.setAttribute('inert','');
+      drawer.setAttribute('aria-hidden','true');
+      drawer.classList.add('pointer-events-none');
       backdrop.classList.add('opacity-0');
       panel.classList.add('-translate-x-full');
       document.body.classList.remove('overflow-hidden');
-      setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+      menuOpener = null;
     }
   };
 
@@ -311,6 +328,18 @@
     if (arrow) arrow.classList.toggle('rotate-180');
   };
 
+  let firingVisibilityPromise;
+  async function loadFiringVisibility() {
+    if (!firingVisibilityPromise) firingVisibilityPromise = JDJ_ENV.supabaseUrl && JDJ_ENV.supabaseKey
+      ? fetch(JDJ_ENV.supabaseUrl + '/rest/v1/firing_zones_page?id=eq.main&select=is_published', {headers:{apikey:JDJ_ENV.supabaseKey}})
+        .then(r=>r.ok?r.json():[]).then(rows=>rows?.[0]?.is_published===true).catch(()=>false)
+      : Promise.resolve(false);
+    const enabled=await firingVisibilityPromise;
+    document.querySelectorAll('[data-site-firing-link]').forEach(el=>{
+      el.classList.toggle('hidden',!enabled);
+      if(el.tagName==='A')el.classList.toggle('block',enabled);
+    });
+  }
   function render() {
     const section = document.body?.dataset?.section || '';
 
@@ -322,12 +351,26 @@
     document.querySelectorAll('[data-site-footer]').forEach(el => { el.classList.remove('hidden'); el.style.display = 'block'; el.innerHTML = footer(); });
     loadFloodsVisibility();
     void loadTrailLinksVisibility();
+    void loadFiringVisibility();
   }
 
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
     const drawer = document.getElementById('sideMenuDrawer');
-    if (drawer && !drawer.classList.contains('pointer-events-none')) window.toggleSideMenu();
+    if (!drawer || drawer.hasAttribute('inert')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      window.toggleSideMenu();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = Array.from(drawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')).filter(el => el.getClientRects().length);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length-1], active = document.activeElement;
+    if (event.shiftKey && (active === first || !drawer.contains(active))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && (active === last || !drawer.contains(active))) {
+      event.preventDefault(); first.focus();
+    }
   });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, { once: true });
