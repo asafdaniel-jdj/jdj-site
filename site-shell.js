@@ -32,7 +32,7 @@
   let trailLinksVisibilityPromise = null;
 
   const topNav = `
-    <nav class="hidden lg:flex items-center justify-center text-lg md:text-xl font-bold text-slate-900 tracking-tight absolute left-1/2 -translate-x-1/2" style="gap: 20px;">
+    <nav class="hidden xl:flex flex-1 min-w-0 flex-wrap items-center justify-center text-lg md:text-xl font-bold text-slate-900 tracking-tight" style="gap: 20px;">
       <a href="/category?type=routes" id="nav-routes" class="hover:text-indigo-600 transition whitespace-nowrap">מסלולי טיול</a>
       <a href="/category?type=technical" id="nav-technical" class="hover:text-indigo-600 transition whitespace-nowrap">מקטעים טכניים</a>
       <a href="/khan-catalog" id="nav-khans" class="hover:text-indigo-600 transition whitespace-nowrap">חאנים ולינה</a>
@@ -54,7 +54,7 @@
   function homeHeader() {
     return `<header class="w-full relative z-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative flex items-center justify-between h-24 md:h-28">
+        <div class="relative flex items-center justify-between gap-4 h-24 md:h-28">
           <div class="flex items-center z-10">${logo('h-20 sm:h-24 md:h-28 w-auto max-w-[260px] sm:max-w-[360px] md:max-w-[520px] object-contain transition transform md:scale-95 group-hover:scale-100 duration-200')}</div>
           ${topNav}
           <div class="flex items-center z-10">${menuButton()}</div>
@@ -64,11 +64,11 @@
   }
 
   function desktopHeader() {
-    return `<div class="hidden md:block w-full bg-gradient-to-b from-sky-50/70 via-indigo-50/30 to-slate-50 relative overflow-hidden pb-4 border-b border-slate-200/60">
+    return `<div data-jdj-desktop-header class="hidden md:block w-full bg-gradient-to-b from-sky-50/70 via-indigo-50/30 to-slate-50 relative overflow-hidden pb-4 border-b border-slate-200/60">
       <div class="absolute top-0 inset-x-0 h-64 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-100/40 via-transparent to-transparent pointer-events-none"></div>
       <header class="w-full relative z-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="relative flex items-center justify-between h-24 md:h-28">
+          <div class="relative flex items-center justify-between gap-4 h-24 md:h-28">
             <div class="flex items-center z-10">${logo('h-20 sm:h-24 md:h-28 w-auto max-w-[260px] sm:max-w-[360px] md:max-w-[520px] object-contain transition transform md:scale-95 group-hover:scale-100 duration-200')}</div>
             ${topNav}
             <div class="flex items-center z-10">${menuButton()}</div>
@@ -79,7 +79,7 @@
   }
 
   function mobileStickyHeader() {
-    return `<header class="md:hidden w-full bg-white border-b border-slate-200 sticky top-0 z-40">
+    return `<header data-jdj-mobile-header class="md:hidden w-full bg-white border-b border-slate-200 sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
           <a href="/" class="flex items-center group">
