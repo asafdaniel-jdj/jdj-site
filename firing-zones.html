@@ -224,6 +224,27 @@ async function loadPage(){
  renderPage(row.content);
  }catch(e){$('page-loading').textContent='המדריך אינו זמין כרגע.'}
 }
+
+/* JDJ-88: send only public page metadata to an isolated analytics document. */
+function trackFiringPageView(){
+ if(window.top!==window||location.protocol!=='https:'||
+    !['jdj.co.il','www.jdj.co.il'].includes(location.hostname)||
+    location.pathname!=='/firing-zones'||
+    new URLSearchParams(location.search).has('admin-preview')||
+    document.getElementById('jdj-firing-pageview'))return;
+ try{if(localStorage.getItem('jdj_cookie_consent')==='dismissed')return}catch(_){}
+ const frame=document.createElement('iframe');
+ frame.id='jdj-firing-pageview';frame.hidden=true;frame.tabIndex=-1;
+ frame.title='מדידת צפייה בדף';frame.setAttribute('aria-hidden','true');
+ // The separate document has its own CSP and cannot access the parent form.
+ frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';
+ frame.addEventListener('load',()=>frame.contentWindow?.postMessage({
+   type:'JDJ_FIRING_PAGEVIEW',page_title:document.title
+ },'*'),{once:true});
+ frame.src='/firing-zones-analytics.html';
+ document.body.append(frame);
+}
+
 function renderPage(c){
  pageConfig=c;
  document.querySelectorAll('[data-content]').forEach(e=>{const v=c.texts[e.dataset.content];if(typeof v==='string')e.textContent=v});
@@ -267,6 +288,7 @@ function renderPage(c){
  const container=$('faq-items'),template=container.querySelector('details').cloneNode(true);
  container.replaceChildren(...c.faq.map(item=>{const el=template.cloneNode(true);el.querySelector('summary span').textContent=item.q;el.querySelector('p').textContent=item.a;return el}));
  $('page-loading')?.remove();$('firing-page').hidden=false;$('firing-page').style.display='';
+ trackFiringPageView();
 }
 if(new URLSearchParams(location.search).get('admin-preview')==='1'&&parent!==window){
  window.addEventListener('message',event=>{if(event.origin==='https://xadmin-test.netlify.app'&&event.source===parent&&event.data?.type==='JDJ_FIRING_PREVIEW')renderPage(event.data.content)},{once:false});
